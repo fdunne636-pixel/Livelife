@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Life</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080810;--card:#0f0f1a;--card2:#13131f;--border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.1);--text:#f4f4f8;--sub:#8888aa;--muted:#44445a;--accent:#6c63ff;--accent2:#ff6b9d;--accent3:#00d4aa;--gold:#ffd166;--glow1:rgba(108,99,255,0.2);--r:20px}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:'Sora',sans-serif;min-height:100vh;overflow-x:hidden}
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.ambient::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(108,99,255,0.07) 0%,transparent 70%);top:-200px;left:-200px;animation:drift1 12s ease-in-out infinite alternate}
+.ambient::after{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,157,0.05) 0%,transparent 70%);bottom:-100px;right:-100px;animation:drift2 10s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(100px,80px)}}
+@keyframes drift2{to{transform:translate(-80px,-60px)}}
+.app{position:relative;z-index:1;max-width:430px;margin:0 auto;padding-bottom:100px;min-height:100vh}
+.header{display:flex;align-items:center;justify-content:space-between;padding:52px 24px 8px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(0.8)}}
+.brand-name{font-size:15px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+.header-date{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:1px}
+.lang-row{display:flex;gap:8px;padding:12px 24px;overflow-x:auto;scrollbar-width:none}
+.lang-row::-webkit-scrollbar{display:none}
+.lang-chip{flex-shrink:0;padding:6px 14px;border-radius:100px;font-size:12px;font-weight:600;background:var(--card);border:1px solid var(--border);color:var(--sub);cursor:pointer;transition:all .25s;white-space:nowrap;font-family:'Sora',sans-serif}
+.lang-chip.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 20px var(--glow1)}
+.tab-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 24px 20px}
+.tab-btn{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .25s;font-family:'Sora',sans-serif}
+.tab-btn .ti{font-size:18px}
+.tab-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 24px var(--glow1)}
+.section{display:none;padding:0 24px;animation:fadeUp .35s ease}
+.section.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px;margin-bottom:14px;position:relative;overflow:hidden}
+.card-glow{position:absolute;inset:0;background:linear-gradient(135deg,rgba(108,99,255,0.04),transparent 60%);pointer-events:none}
+.life-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(108,99,255,0.12);border:1px solid rgba(108,99,255,0.25);border-radius:100px;padding:6px 14px;font-size:11px;font-weight:600;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:20px}
+.life-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+.big-num{font-family:'Space Mono',monospace;font-size:80px;line-height:1;font-weight:700;background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
+.big-unit{font-size:13px;font-weight:500;color:var(--sub);letter-spacing:2px;text-transform:uppercase;margin-bottom:28px}
+.prog-wrap{background:rgba(255,255,255,0.04);border-radius:100px;height:6px;margin-bottom:8px;overflow:hidden}
+.prog-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 12px var(--glow1);transition:width 1.5s cubic-bezier(.16,1,.3,1)}
+.prog-labels{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:10px;color:var(--muted)}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat-card{background:var(--card2);border:1px solid var(--border);border-radius:16px;padding:18px 16px;text-align:center}
+.stat-n{font-family:'Space Mono',monospace;font-size:26px;font-weight:700;color:var(--accent3);line-height:1;margin-bottom:6px}
+.stat-l{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.quote-wrap{background:linear-gradient(135deg,rgba(108,99,255,0.08),rgba(255,107,157,0.05));border:1px solid rgba(108,99,255,0.15);border-radius:16px;padding:20px;margin-bottom:14px}
+.quote-mark{font-size:32px;color:var(--accent);line-height:1;margin-bottom:8px;opacity:.6}
+.quote-text{font-size:14px;color:var(--text);line-height:1.65;font-style:italic}
+.motiv-band{background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:14px;padding:14px 18px;font-size:13px;font-weight:600;color:#fff;margin-bottom:14px;line-height:1.4;box-shadow:0 8px 30px var(--glow1)}
+.onboard-title{font-size:28px;font-weight:800;line-height:1.2;margin-bottom:6px}
+.onboard-title span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.onboard-sub{font-size:13px;color:var(--sub);line-height:1.6;margin-bottom:28px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sub);margin-bottom:8px}
+.field input,.field textarea{width:100%;background:var(--card2);border:1.5px solid var(--border);border-radius:14px;padding:15px 16px;color:var(--text);font-family:'Sora',sans-serif;font-size:15px;outline:none;transition:border-color .25s,box-shadow .25s}
+.field input:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--glow1)}
+.btn-primary{width:100%;padding:17px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:16px;color:#fff;font-family:'Sora',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all .3s;box-shadow:0 8px 30px var(--glow1)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{width:100%;padding:15px;background:transparent;border:1.5px solid var(--border2);border-radius:16px;color:var(--sub);font-family:'Sora',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .25s;margin-top:10px}
+.btn-ghost:hover{border-color:var(--accent2);color:var(--accent2)}
+.sec-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sec-title{font-size:20px;font-weight:800}
+.btn-add{width:38px;height:38px;border-radius:12px;background:var(--accent);border:none;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 16px var(--glow1);transition:all .25s;display:flex;align-items:center;justify-content:center}
+.btn-add:hover{transform:scale(1.1)}
+.goal-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:10px;transition:transform .2s;position:relative;overflow:hidden}
+.goal-card::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
+.goal-card:hover{transform:translateY(-2px)}
+.goal-name{font-size:15px;font-weight:700;margin-bottom:6px;padding-right:30px}
+.goal-meta{font-size:11px;color:var(--sub);margin-bottom:14px;font-family:'Space Mono',monospace}
+.goal-cd{font-family:'Space Mono',monospace;font-size:22px;font-weight:700;color:var(--gold);margin-bottom:10px}
+.goal-cd span{font-size:11px;color:var(--sub);font-weight:400;margin-left:6px}
+.goal-bar-w{background:rgba(255,255,255,0.04);border-radius:100px;height:4px;overflow:hidden}
+.goal-bar-f{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.goal-del{position:absolute;top:14px;right:14px;background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;padding:4px;transition:color .2s;line-height:1}
+.goal-del:hover{color:var(--accent2)}
+.add-form{background:var(--card2);border:1.5px dashed var(--border2);border-radius:18px;padding:20px;margin-bottom:14px}
+.add-form-title{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:14px;letter-spacing:1px;text-transform:uppercase}
+.btn-sm{width:auto;padding:12px 24px;font-size:13px}
+.progress-pill{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.progress-pill-label{font-size:12px;font-weight:600;color:var(--sub)}
+.progress-pill-count{font-family:'Space Mono',monospace;font-size:22px;font-weight:700;color:var(--accent3)}
+.task-input-row{display:flex;gap:10px;margin-bottom:16px}
+.task-input-row input{flex:1;background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;color:var(--text);font-family:'Sora',sans-serif;font-size:14px;outline:none;transition:border-color .25s}
+.task-input-row input:focus{border-color:var(--accent)}
+.task-input-row .btn-primary{width:52px;height:52px;flex-shrink:0;padding:0;border-radius:14px;font-size:22px;letter-spacing:0}
+.task-item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:15px 16px;display:flex;align-items:center;gap:14px;margin-bottom:8px;transition:all .3s;animation:slideIn .3s ease}
+@keyframes slideIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+.task-item.done{opacity:.45}
+.task-item.done .task-text{text-decoration:line-through;color:var(--muted)}
+.task-chk{width:24px;height:24px;border-radius:8px;border:2px solid var(--border2);flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .25s;font-size:13px}
+.task-item.done .task-chk{background:var(--accent3);border-color:var(--accent3);color:var(--bg)}
+.task-text{flex:1;font-size:14px;font-weight:500}
+.task-del{background:none;border:none;color:var(--muted);font-size:17px;cursor:pointer;padding:4px;transition:color .2s;line-height:1}
+.task-del:hover{color:var(--accent2)}
+.empty{text-align:center;padding:48px 20px}
+.empty-icon{font-size:44px;margin-bottom:14px}
+.empty-text{font-size:14px;line-height:1.6;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+<div class="app">
+  <div class="header">
+    <div class="brand"><div class="brand-dot"></div><div class="brand-name">Live Life</div></div>
+    <div class="header-date" id="hDate"></div>
+  </div>
+  <div class="lang-row" id="langRow"></div>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('life',this)"><span class="ti">⏳</span><span id="tl0">Life</span></button>
+    <button class="tab-btn" onclick="switchTab('goals',this)"><span class="ti">🎯</span><span id="tl1">Goals</span></button>
+    <button class="tab-btn" onclick="switchTab('today',this)"><span class="ti">✅</span><span id="tl2">Today</span></button>
+    <button class="tab-btn" onclick="switchTab('setup',this)"><span class="ti">⚙️</span><span id="tl3">Setup</span></button>
+  </div>
+  <div class="section active" id="s-life">
+    <div id="ob-prompt">
+      <div class="card"><div class="card-glow"></div>
+        <div class="onboard-title">Start your<br><span>countdown.</span></div>
+        <div class="onboard-sub" id="ob-sub">Enter your date of birth to begin.</div>
+        <div class="field"><label id="ob-lbl1">Date of Birth</label><input type="date" id="ob-dob"></div>
+        <div class="field"><label id="ob-lbl2">Expected Lifespan (years)</label><input type="number" id="ob-ls" value="75" min="40" max="120"></div>
+        <button class="btn-primary" id="ob-btn" onclick="saveSetup()">Start Countdown</button>
+      </div>
+    </div>
+    <div id="life-display" style="display:none">
+      <div class="motiv-band" id="motiv-band"></div>
+      <div class="card"><div class="card-glow"></div>
+        <div class="life-badge"><div class="life-badge-dot"></div><span id="yl-label">Years Remaining</span></div>
+        <div class="big-num" id="bigNum">--</div>
+        <div class="big-unit" id="bigUnit">years left</div>
+        <div class="prog-wrap"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+        <div class="prog-labels"><span id="pl-born">Born</span><span id="pl-pct">0%</span><span id="pl-year">--</span></div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-n" id="sDays">--</div><div class="stat-l" id="sl-days">Days</div></div>
+        <div class="stat-card"><div class="stat-n" id="sWeeks">--</div><div class="stat-l" id="sl-weeks">Weeks</div></div>
+        <div class="stat-card"><div class="stat-n" id="sMonths">--</div><div class="stat-l" id="sl-months">Months</div></div>
+        <div class="stat-card"><div class="stat-n" id="sHours">--</div><div class="stat-l" id="sl-hours">Hours Today</div></div>
+      </div>
+      <div class="quote-wrap"><div class="quote-mark">"</div><div class="quote-text" id="qText"></div></div>
+    </div>
+  </div>
+  <div class="section" id="s-goals">
+    <div class="sec-header">
+      <div class="sec-title" id="goals-title">My Goals</div>
+      <button class="btn-add" onclick="toggleAddGoal()">+</button>
+    </div>
+    <div class="add-form" id="addGoalForm" style="display:none">
+      <div class="add-form-title" id="ag-title">New Goal</div>
+      <div class="field"><label id="ag-nl">Goal Name</label><input type="text" id="gName" placeholder="Start a business..."></div>
+      <div class="field"><label id="ag-dl">Deadline</label><input type="date" id="gDate"></div>
+      <button class="btn-primary btn-sm" onclick="addGoal()" id="ag-btn">Add Goal</button>
+    </div>
+    <div id="goalsList"></div>
+  </div>
+  <div class="section" id="s-today">
+    <div class="sec-header"><div class="sec-title" id="today-title">Today</div></div>
+    <div class="progress-pill">
+      <div class="progress-pill-label" id="pp-label">Completed</div>
+      <div class="progress-pill-count" id="pp-count">0/0</div>
+    </div>
+    <div class="task-input-row">
+      <input type="text" id="tInput" placeholder="Add a task..." onkeypress="if(event.key==='Enter')addTask()">
+      <button class="btn-primary" onclick="addTask()">+</button>
+    </div>
+    <div id="taskList"></div>
+  </div>
+  <div class="section" id="s-setup">
+    <div class="card"><div class="card-glow"></div>
+      <div class="onboard-title" style="font-size:22px;margin-bottom:6px" id="sp-title">Profile</div>
+      <div class="onboard-sub" id="sp-sub">Update your details.</div>
+      <div class="field"><label id="sp-l1">Date of Birth</label><input type="date" id="sp-dob"></div>
+      <div class="field"><label id="sp-l2">Expected Lifespan</label><input type="number" id="sp-ls" value="75"></div>
+      <div class="field"><label id="sp-l3">Your Name</label><input type="text" id="sp-name" placeholder="Your name..."></div>
+      <button class="btn-primary" id="sp-save" onclick="saveSetup()">Save Changes</button>
+      <button class="btn-ghost" id="sp-reset" onclick="resetAll()">Reset Everything</button>
+    </div>
+  </div>
+</div>
+<script>
+const L={hi:{name:'🇮🇳 हिंदी',tabs:['जीवन','लक्ष्य','आज','सेटअप'],ylLabel:'बचे हुए वर्ष',bigUnit:'साल बचे',slDays:'दिन',slWeeks:'हफ्ते',slMonths:'महीने',slHours:'घंटे आज',plBorn:'जन्म',plPct:'% जीया',obSub:'अपनी जन्म तिथि डालें।',obL1:'जन्म तिथि',obL2:'अपेक्षित आयु (वर्ष)',obBtn:'शुरू करें',spTitle:'प्रोफ़ाइल',spSub:'जानकारी अपडेट करें।',spL1:'जन्म तिथि',spL2:'अपेक्षित आयु',spL3:'आपका नाम',spSave:'बदलाव सहेजें',spReset:'सब मिटाएं',goalsTitle:'मेरे लक्ष्य',agTitle:'नया लक्ष्य',agNl:'लक्ष्य का नाम',agDl:'अंतिम तिथि',agBtn:'जोड़ें',gPh:'व्यवसाय शुरू करना...',dLeft:'दिन बचे',ov:'⚠️ समय बीता',todayT:'आज के काम',ppL:'पूरे किए',tPh:'आज क्या करना है...',eG:'कोई लक्ष्य नहीं।\nपहला जोड़ें!',eT:'कोई काम नहीं।\nकुछ जोड़ें!',ms:', आज का दिन वापस नहीं आएगा। 🔥',q:['जिंदगी एक बार मिलती है — पूरी तरह जियो।','हर सुबह एक नया मौका है।','सपनों को पूरा करना तुम्हारी जिम्मेदारी है।','समय किसी का इंतजार नहीं करता।','डर से बड़ा सपना होना चाहिए।','गरीबी किस्मत नहीं, situation है।']},en:{name:'🇬🇧 English',tabs:['Life','Goals','Today','Setup'],ylLabel:'Years Remaining',bigUnit:'years left',slDays:'Days',slWeeks:'Weeks',slMonths:'Months',slHours:'Hours Today',plBorn:'Born',plPct:'% lived',obSub:'Enter your date of birth.',obL1:'Date of Birth',obL2:'Expected Lifespan (yrs)',obBtn:'Start Countdown',spTitle:'Profile',spSub:'Update your details.',spL1:'Date of Birth',spL2:'Lifespan',spL3:'Your Name',spSave:'Save Changes',spReset:'Reset All',goalsTitle:'My Goals',agTitle:'New Goal',agNl:'Goal Name',agDl:'Deadline',agBtn:'Add Goal',gPh:'Start a business...',dLeft:'days left',ov:'⚠️ Overdue',todayT:'Today',ppL:'Completed',tPh:'Add a task...',eG:'No goals yet.\nAdd your first!',eT:'No tasks today.\nAdd something!',ms:', today will never come again. Make it count. 🔥',q:['You only live once — live it fully.','Every morning is a new opportunity.','Your dreams are your responsibility.','Time waits for no one.','Your dream should be bigger than your fear.','Poverty is not your destiny.']},es:{name:'🇪🇸 Español',tabs:['Vida','Metas','Hoy','Config'],ylLabel:'Años Restantes',bigUnit:'años restantes',slDays:'Días',slWeeks:'Semanas',slMonths:'Meses',slHours:'Horas Hoy',plBorn:'Nacido',plPct:'% vivido',obSub:'Ingresa tu fecha de nacimiento.',obL1:'Fecha Nacimiento',obL2:'Esperanza de vida',obBtn:'Comenzar',spTitle:'Perfil',spSub:'Actualiza tus datos.',spL1:'Fecha Nacimiento',spL2:'Esperanza vida',spL3:'Tu Nombre',spSave:'Guardar',spReset:'Reiniciar',goalsTitle:'Mis Metas',agTitle:'Nueva Meta',agNl:'Nombre',agDl:'Fecha límite',agBtn:'Agregar',gPh:'Iniciar negocio...',dLeft:'días rest.',ov:'⚠️ Vencido',todayT:'Hoy',ppL:'Completadas',tPh:'Qué hacer hoy...',eG:'Sin metas.\n¡Agrega!',eT:'Sin tareas.\n¡Agrega!',ms:', hoy no volverá. 🔥',q:['Solo se vive una vez.','Cada mañana es oportunidad.','Tus sueños son responsabilidad.','El tiempo no espera.','Tu sueño mayor que tu miedo.','La pobreza no es destino.']},ar:{name:'🇸🇦 العربية',tabs:['الحياة','الأهداف','اليوم','الإعداد'],ylLabel:'السنوات المتبقية',bigUnit:'سنوات متبقية',slDays:'أيام',slWeeks:'أسابيع',slMonths:'أشهر',slHours:'ساعات اليوم',plBorn:'الميلاد',plPct:'% عشت',obSub:'أدخل تاريخ ميلادك.',obL1:'تاريخ الميلاد',obL2:'العمر المتوقع',obBtn:'ابدأ',spTitle:'الملف',spSub:'حدّث بياناتك.',spL1:'تاريخ الميلاد',spL2:'العمر المتوقع',spL3:'اسمك',spSave:'حفظ',spReset:'إعادة تعيين',goalsTitle:'أهدافي',agTitle:'هدف جديد',agNl:'اسم الهدف',agDl:'الموعد النهائي',agBtn:'إضافة',gPh:'بدء مشروع...',dLeft:'أيام متبقية',ov:'⚠️ متأخر',todayT:'اليوم',ppL:'أُنجز',tPh:'ماذا تفعل اليوم...',eG:'لا أهداف.\nأضف!',eT:'لا مهام.\nأضف!',ms:'، اليوم لن يعود. 🔥',q:['تعيش مرة واحدة.','كل صباح فرصة.','أحلامك مسؤوليتك.','الوقت لا ينتظر.','حلمك أكبر من خوفك.','الفقر ليس قدرك.']},fr:{name:'🇫🇷 Français',tabs:['Vie','Objectifs','Auj.','Config'],ylLabel:'Années Restantes',bigUnit:'ans restants',slDays:'Jours',slWeeks:'Semaines',slMonths:'Mois',slHours:'Heures Auj.',plBorn:'Né(e)',plPct:'% vécu',obSub:'Entrez votre date de naissance.',obL1:'Date de Naissance',obL2:'Espérance de vie',obBtn:'Commencer',spTitle:'Profil',spSub:'Mettez à jour vos infos.',spL1:'Date Naissance',spL2:'Espérance vie',spL3:'Votre Nom',spSave:'Enregistrer',spReset:'Réinitialiser',goalsTitle:'Mes Objectifs',agTitle:'Nouvel Objectif',agNl:'Nom',agDl:'Date limite',agBtn:'Ajouter',gPh:'Créer entreprise...',dLeft:'jours rest.',ov:'⚠️ En retard',todayT:"Aujourd'hui",ppL:'Complétées',tPh:"Que faire aujourd'hui...",eG:'Aucun objectif.\nAjoutez!',eT:'Aucune tâche.\nAjoutez!',ms:", aujourd'hui ne reviendra pas. 🔥",q:["On ne vit qu'une fois.",'Chaque matin est chance.','Rêves = responsabilité.',"Temps n'attend pas.",'Rêve dépasse peur.',"Pauvreté n'est pas destin."]},pt:{name:'🇧🇷 Português',tabs:['Vida','Metas','Hoje','Config'],ylLabel:'Anos Restantes',bigUnit:'anos restantes',slDays:'Dias',slWeeks:'Semanas',slMonths:'Meses',slHours:'Horas Hoje',plBorn:'Nascimento',plPct:'% vivido',obSub:'Digite sua data de nascimento.',obL1:'Data Nascimento',obL2:'Expectativa vida',obBtn:'Começar',spTitle:'Perfil',spSub:'Atualize seus dados.',spL1:'Data Nascimento',spL2:'Expectativa',spL3:'Seu Nome',spSave:'Salvar',spReset:'Reiniciar',goalsTitle:'Minhas Metas',agTitle:'Nova Meta',agNl:'Nome Meta',agDl:'Prazo',agBtn:'Adicionar',gPh:'Abrir negócio...',dLeft:'dias rest.',ov:'⚠️ Atrasado',todayT:'Hoje',ppL:'Concluídas',tPh:'O que fazer hoje...',eG:'Nenhuma meta.\nAdicione!',eT:'Nenhuma tarefa.\nAdicione!',ms:', hoje não voltará. 🔥',q:['Você só vive uma vez.','Cada manhã é chance.','Sonhos são responsabilidade.','Tempo não espera.','Sonho maior que medo.','Pobreza não é destino.']},ru:{name:'🇷🇺 Русский',tabs:['Жизнь','Цели','Сегодня','Настройки'],ylLabel:'Лет осталось',bigUnit:'лет осталось',slDays:'Дней',slWeeks:'Недель',slMonths:'Месяцев',slHours:'Часов сегодня',plBorn:'Рождение',plPct:'% прожито',obSub:'Введите дату рождения.',obL1:'Дата рождения',obL2:'Ожид. возраст',obBtn:'Начать',spTitle:'Профиль',spSub:'Обновите данные.',spL1:'Дата рождения',spL2:'Ожид. возраст',spL3:'Ваше имя',spSave:'Сохранить',spReset:'Сбросить',goalsTitle:'Мои цели',agTitle:'Новая цель',agNl:'Название',agDl:'Дедлайн',agBtn:'Добавить',gPh:'Открыть бизнес...',dLeft:'дней ост.',ov:'⚠️ Просрочено',todayT:'Сегодня',ppL:'Выполнено',tPh:'Что сделать сегодня...',eG:'Целей нет.\nДобавьте!',eT:'Задач нет.\nДобавьте!',ms:', сегодня не повторится. 🔥',q:['Живёшь только раз.','Каждое утро — шанс.','Мечты — ответственность.','Время не ждёт.','Мечта больше страха.','Бедность — не судьба.']},bn:{name:'🇧🇩 বাংলা',tabs:['জীবন','লক্ষ্য','আজ','সেটআপ'],ylLabel:'বাকি বছর',bigUnit:'বছর বাকি',slDays:'দিন',slWeeks:'সপ্তাহ',slMonths:'মাস',slHours:'ঘণ্টা আজ',plBorn:'জন্ম',plPct:'% বেঁচেছি',obSub:'জন্ম তারিখ দিন।',obL1:'জন্ম তারিখ',obL2:'প্রত্যাশিত আয়ু',obBtn:'শুরু করুন',spTitle:'প্রোফাইল',spSub:'তথ্য আপডেট করুন।',spL1:'জন্ম তারিখ',spL2:'প্রত্যাশিত আয়ু',spL3:'আপনার নাম',spSave:'সংরক্ষণ',spReset:'সব মুছুন',goalsTitle:'আমার লক্ষ্য',agTitle:'নতুন লক্ষ্য',agNl:'লক্ষ্যের নাম',agDl:'শেষ তারিখ',agBtn:'যোগ করুন',gPh:'ব্যবসা শুরু...',dLeft:'দিন বাকি',ov:'⚠️ সময় শেষ',todayT:'আজ',ppL:'সম্পন্ন',tPh:'আজ কী করবেন...',eG:'কোনো লক্ষ্য নেই।\nযোগ করুন!',eT:'কোনো কাজ নেই।\nযোগ করুন!',ms:', আজ আর ফিরবে না। 🔥',q:['জীবন একবার।','প্রতি সকাল নতুন।','স্বপ্ন পূরণ দায়।','সময় অপেক্ষা করে না।','স্বপ্ন ভয়ের চেয়ে বড়।','দারিদ্র্য ভাগ্য নয়।']},ur:{name:'🇵🇰 اردو',tabs:['زندگی','اہداف','آج','سیٹ اپ'],ylLabel:'باقی سال',bigUnit:'سال باقی',slDays:'دن',slWeeks:'ہفتے',slMonths:'مہینے',slHours:'گھنٹے آج',plBorn:'پیدائش',plPct:'% گزرا',obSub:'تاریخ پیدائش ڈالیں۔',obL1:'تاریخ پیدائش',obL2:'متوقع عمر',obBtn:'شروع کریں',spTitle:'پروفائل',spSub:'تفصیلات اپ ڈیٹ کریں۔',spL1:'تاریخ پیدائش',spL2:'متوقع عمر',spL3:'آپ کا نام',spSave:'محفوظ کریں',spReset:'سب مٹائیں',goalsTitle:'میرے اہداف',agTitle:'نیا ہدف',agNl:'ہدف کا نام',agDl:'آخری تاریخ',agBtn:'شامل کریں',gPh:'کاروبار شروع...',dLeft:'دن باقی',ov:'⚠️ وقت گزرا',todayT:'آج',ppL:'مکمل',tPh:'آج کیا کرنا ہے...',eG:'کوئی ہدف نہیں۔\nشامل کریں!',eT:'کوئی کام نہیں۔\nشامل کریں!',ms:'، آج واپس نہیں آئے گا۔ 🔥',q:['زندگی ایک بار۔','ہر صبح نیا موقع۔','خواب پورے کرنا ذمہ داری۔','وقت نہیں رکتا۔','خواب خوف سے بڑا۔','غربت قسمت نہیں۔']},zh:{name:'🇨🇳 中文',tabs:['生命','目标','今天','设置'],ylLabel:'剩余年数',bigUnit:'年剩余',slDays:'天',slWeeks:'周',slMonths:'月',slHours:'今日小时',plBorn:'出生',plPct:'% 已活',obSub:'输入您的出生日期。',obL1:'出生日期',obL2:'预期寿命（年）',obBtn:'开始倒计时',spTitle:'个人信息',spSub:'更新您的信息。',spL1:'出生日期',spL2:'预期寿命',spL3:'您的名字',spSave:'保存',spReset:'重置一切',goalsTitle:'我的目标',agTitle:'新目标',agNl:'目标名称',agDl:'截止日期',agBtn:'添加',gPh:'创业...',dLeft:'天剩余',ov:'⚠️ 已超期',todayT:'今天',ppL:'已完成',tPh:'今天要做什么...',eG:'还没有目标。\n添加！',eT:'今天没有任务。\n添加！',ms:'，今天不会再来。 🔥',q:['人只活一次。','每个早晨都是机会。','实现梦想是责任。','时间不等人。','梦想大于恐惧。','贫穷不是命运。']}};
+
+let lang=localStorage.getItem('ll_lang')||'hi';
+let D=JSON.parse(localStorage.getItem('ll_data')||'{}');
+const save=()=>localStorage.setItem('ll_data',JSON.stringify(D));
+const t=()=>L[lang];
+function setLang(l){lang=l;localStorage.setItem('ll_lang',l);renderLangs();applyTr();renderLife();renderGoals();renderTasks();}
+function renderLangs(){document.getElementById('langRow').innerHTML=Object.entries(L).map(([k,v])=>`<button class="lang-chip ${k===lang?'active':''}" onclick="setLang('${k}')">${v.name}</button>`).join('');}
+function applyTr(){const l=t();['tl0','tl1','tl2','tl3'].forEach((id,i)=>document.getElementById(id).textContent=l.tabs[i]);document.getElementById('yl-label').textContent=l.ylLabel;document.getElementById('bigUnit').textContent=l.bigUnit;document.getElementById('sl-days').textContent=l.slDays;document.getElementById('sl-weeks').textContent=l.slWeeks;document.getElementById('sl-months').textContent=l.slMonths;document.getElementById('sl-hours').textContent=l.slHours;document.getElementById('pl-born').textContent=l.plBorn;document.getElementById('ob-sub').textContent=l.obSub;document.getElementById('ob-lbl1').textContent=l.obL1;document.getElementById('ob-lbl2').textContent=l.obL2;document.getElementById('ob-btn').textContent=l.obBtn;document.getElementById('sp-title').textContent=l.spTitle;document.getElementById('sp-sub').textContent=l.spSub;document.getElementById('sp-l1').textContent=l.spL1;document.getElementById('sp-l2').textContent=l.spL2;document.getElementById('sp-l3').textContent=l.spL3;document.getElementById('sp-save').textContent=l.spSave;document.getElementById('sp-reset').textContent=l.spReset;document.getElementById('goals-title').textContent=l.goalsTitle;document.getElementById('ag-title').textContent=l.agTitle;document.getElementById('ag-nl').textContent=l.agNl;document.getElementById('ag-dl').textContent=l.agDl;document.getElementById('ag-btn').textContent=l.agBtn;document.getElementById('gName').placeholder=l.gPh;document.getElementById('today-title').textContent=l.todayT;document.getElementById('pp-label').textContent=l.ppL;document.getElementById('tInput').placeholder=l.tPh;}
+function switchTab(tab,el){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById('s-'+tab).classList.add('active');el.classList.add('active');if(tab==='life')renderLife();if(tab==='goals')renderGoals();if(tab==='today')renderTasks();}
+function saveSetup(){const dob=document.getElementById('ob-dob').value||document.getElementById('sp-dob').value;const ls=parseInt(document.getElementById('ob-ls').value||document.getElementById('sp-ls').value);const name=document.getElementById('sp-name').value||'';if(!dob)return;D.dob=dob;D.lifespan=ls;D.name=name;save();document.getElementById('sp-dob').value=dob;document.getElementById('sp-ls').value=ls;document.getElementById('ob-dob').value=dob;document.getElementById('ob-ls').value=ls;renderLife();document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById('s-life').classList.add('active');document.querySelector('.tab-btn').classList.add('active');}
+function renderLife(){const l=t();if(!D.dob){document.getElementById('ob-prompt').style.display='block';document.getElementById('life-display').style.display='none';return;}document.getElementById('ob-prompt').style.display='none';document.getElementById('life-display').style.display='block';const dob=new Date(D.dob),ls=D.lifespan||75,now=new Date();const end=new Date(dob);end.setFullYear(dob.getFullYear()+ls);const total=end-dob,lived=now-dob,left=end-now;const yr=(left/(1000*60*60*24*365.25)).toFixed(1);const dy=Math.floor(left/(1000*60*60*24));const wk=Math.floor(dy/7),mo=Math.floor(dy/30.44),hr=24-now.getHours();const pct=((lived/total)*100).toFixed(1);document.getElementById('bigNum').textContent=yr;document.getElementById('bigUnit').textContent=l.bigUnit;document.getElementById('sDays').textContent=dy.toLocaleString();document.getElementById('sWeeks').textContent=wk.toLocaleString();document.getElementById('sMonths').textContent=mo.toLocaleString();document.getElementById('sHours').textContent=hr;document.getElementById('pl-pct').textContent=pct+l.plPct;document.getElementById('pl-year').textContent=end.getFullYear();setTimeout(()=>document.getElementById('progFill').style.width=pct+'%',100);const q=l.q[Math.floor(Math.random()*l.q.length)];document.getElementById('qText').textContent=q;document.getElementById('motiv-band').textContent=(D.name||'')+l.ms;}
+function toggleAddGoal(){const f=document.getElementById('addGoalForm');f.style.display=f.style.display==='none'?'block':'none';}
+function addGoal(){const name=document.getElementById('gName').value.trim();const date=document.getElementById('gDate').value;if(!name||!date)return;if(!D.goals)D.goals=[];D.goals.push({id:Date.now(),name,deadline:date,created:new Date().toISOString()});save();document.getElementById('gName').value='';document.getElementById('gDate').value='';document.getElementById('addGoalForm').style.display='none';renderGoals();}
+function deleteGoal(id){D.goals=D.goals.filter(g=>g.id!==id);save();renderGoals();}
+function renderGoals(){const l=t(),el=document.getElementById('goalsList');if(!D.goals||!D.goals.length){el.innerHTML=`<div class="empty"><div class="empty-icon">🎯</div><div class="empty-text">${l.eG.replace('\n','<br>')}</div></div>`;return;}el.innerHTML=D.goals.map(g=>{const dl=new Date(g.deadline),now=new Date();const dL=Math.ceil((dl-now)/(1000*60*60*24));const cr=new Date(g.created),tot=Math.ceil((dl-cr)/(1000*60*60*24));const prog=Math.max(0,Math.min(100,((tot-dL)/tot)*100));const ov=dL<0;return `<div class="goal-card"><button class="goal-del" onclick="deleteGoal(${g.id})">×</button><div class="goal-name">${g.name}</div><div class="goal-meta">📅 ${dl.toLocaleDateString()}</div><div class="goal-cd">${ov?l.ov:dL}<span>${ov?'':l.dLeft}</span></div><div class="goal-bar-w"><div class="goal-bar-f" style="width:${prog}%"></div></div></div>`;}).join('');}
+function addTask(){const inp=document.getElementById('tInput'),txt=inp.value.trim();if(!txt)return;const today=new Date().toDateString();if(!D.tasks)D.tasks={};if(!D.tasks[today])D.tasks[today]=[];D.tasks[today].push({id:Date.now(),text:txt,done:false});save();inp.value='';renderTasks();}
+function toggleTask(id){const today=new Date().toDateString();const task=D.tasks[today].find(t=>t.id===id);if(task){task.done=!task.done;save();renderTasks();}}
+function deleteTask(id){const today=new Date().toDateString();D.tasks[today]=D.tasks[today].filter(t=>t.id!==id);save();renderTasks();}
+function renderTasks(){const l=t(),today=new Date().toDateString();const tasks=(D.tasks&&D.tasks[today])||[];const done=tasks.filter(t=>t.done).length;document.getElementById('pp-count').textContent=done+'/'+tasks.length;const el=document.getElementById('taskList');if(!tasks.length){el.innerHTML=`<div class="empty"><div class="empty-icon">✅</div><div class="empty-text">${l.eT.replace('\n','<br>')}</div></div>`;return;}el.innerHTML=tasks.map(t=>`<div class="task-item ${t.done?'done':''}"><div class="task-chk" onclick="toggleTask(${t.id})">${t.done?'✓':''}</div><div class="task-text">${t.text}</div><button class="task-del" onclick="deleteTask(${t.id})">×</button></div>`).join('');}
+function resetAll(){if(confirm('Reset everything?')){localStorage.clear();location.reload();}}
+const now=new Date();
+document.getElementById('hDate').textContent=now.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+if(D.dob){document.getElementById('sp-dob').value=D.dob;document.getElementById('sp-ls').value=D.lifespan||75;document.getElementById('sp-name').value=D.name||'';document.getElementById('ob-dob').value=D.dob;document.getElementById('ob-ls').value=D.lifespan||75;}
+renderLangs();applyTr();renderLife();renderGoals();renderTasks();
+</script>
+</body>
+</html>
